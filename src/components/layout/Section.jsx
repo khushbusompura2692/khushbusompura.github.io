@@ -1,38 +1,46 @@
-import { motion } from "framer-motion"
-import { fadeUp, viewport } from "../../lib/motion"
+import { Reveal } from "../ui/Reveal"
 
-export function Section({ id, eyebrow, title, description, children }) {
+export function Section({
+  id,
+  eyebrow,
+  title,
+  description,
+  children,
+  align = "left",
+}) {
+  const centered = align === "center"
+
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="relative scroll-mt-28 border-t border-white/5 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative scroll-mt-24 border-t border-[#ddd4c8] px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <motion.header
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewport}
-          className="mx-auto mb-12 max-w-3xl text-center lg:mb-16"
+        <Reveal
+          className={`mb-12 max-w-3xl lg:mb-16 ${centered ? "mx-auto text-center" : ""}`}
         >
           {eyebrow ? (
-            <p className="mb-4 text-[11px] font-semibold tracking-[0.22em] text-violet-300/80 uppercase">
+            <p className="mb-4 text-[11px] font-semibold tracking-[0.22em] text-[#6b5478] uppercase">
               {eyebrow}
             </p>
           ) : null}
           <h2
             id={`${id}-title`}
-            className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15]"
+            className="font-display text-3xl font-medium tracking-tight text-[#1c1917] sm:text-4xl lg:text-[2.55rem] lg:leading-[1.18]"
           >
             {title}
           </h2>
           {description ? (
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-400">
+            <p
+              className={`mt-4 text-base leading-relaxed text-[#4a453f] sm:text-[17px] ${
+                centered ? "mx-auto max-w-2xl" : "max-w-2xl"
+              }`}
+            >
               {description}
             </p>
           ) : null}
-        </motion.header>
+        </Reveal>
         {children}
       </div>
     </section>

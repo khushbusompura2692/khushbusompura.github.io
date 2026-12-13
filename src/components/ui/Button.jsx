@@ -7,14 +7,14 @@ export function Button({
   ...props
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070d]"
+    "inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[13px] font-semibold tracking-[0.08em] uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6b5478] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4f0ea]"
 
   const variants = {
     primary:
-      "bg-gradient-to-r from-violet-500 to-indigo-500 text-white shadow-[0_0_24px_rgba(139,92,246,0.28)] hover:from-violet-400 hover:to-indigo-400",
+      "bg-[#6b5478] text-[#faf7f2] hover:bg-[#56445f]",
     secondary:
-      "border border-white/10 bg-white/5 text-slate-100 hover:border-violet-400/40 hover:bg-white/10",
-    ghost: "text-slate-300 hover:text-white",
+      "border border-[#1c1917]/15 bg-transparent text-[#1c1917] hover:border-[#6b5478] hover:text-[#6b5478]",
+    ghost: "text-[#4a453f] hover:text-[#6b5478]",
   }
 
   const classes = `${base} ${variants[variant]} ${className}`
@@ -26,9 +26,7 @@ export function Button({
         href={href}
         className={classes}
         download={download}
-        {...(external
-          ? { target: "_blank", rel: "noreferrer noopener" }
-          : {})}
+        {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
         {...props}
       >
         {children}

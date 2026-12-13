@@ -1,51 +1,81 @@
-import { motion } from "framer-motion"
 import { projects } from "../data/site"
-import { fadeUp, stagger, viewport } from "../lib/motion"
 import { Section } from "./layout/Section"
-import { ProjectPreview } from "./ProjectPreview"
+import { ProjectVisual } from "./ProjectVisual"
+import { RevealGroup, RevealItem } from "./ui/Reveal"
 
 export function Projects() {
   return (
     <Section
       id="projects"
-      eyebrow="04 / Featured work"
-      title="Selected product surfaces I have built and shipped."
-      description="Descriptions stay faithful to the work: platforms, architecture, and problem space — without invented metrics."
+      eyebrow="Featured projects"
+      title="Selected case studies in mobile, media, monetization, and AI."
+      description="Each study stays faithful to the work: problem, role, implementation, and technology. Confidential client details are omitted. Results are included only when they can be verified."
     >
-      <motion.ul
-        variants={stagger}
-        initial="hidden"
-        whileInView="show"
-        viewport={viewport}
-        className="grid gap-5 md:grid-cols-2"
-      >
-        {projects.map((project) => (
-          <motion.li key={project.id} variants={fadeUp}>
-            <article className="h-full rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-              <ProjectPreview type={project.preview} name={project.name} />
-              <p className="mt-4 text-[11px] tracking-[0.16em] text-violet-300 uppercase">
-                {project.category}
-              </p>
-              <h3 className="mt-2 text-xl font-semibold text-white">
-                {project.name}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                {project.description}
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {project.stack.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-slate-300"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </motion.li>
-        ))}
-      </motion.ul>
+      <RevealGroup className="space-y-8">
+        {[...projects]
+          .sort((a, b) => a.number.localeCompare(b.number))
+          .map((project) => (
+          <RevealItem as="article" key={project.id} className="border border-[#ddd4c8] bg-[#faf7f2]">
+            <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
+              <div className="border-b border-[#ddd4c8] p-5 lg:border-r lg:border-b-0 lg:p-7">
+                <p className="text-[11px] tracking-[0.2em] text-[#6b5478] uppercase">
+                  {project.number} · {project.category}
+                </p>
+                <h3 className="font-display mt-3 text-2xl font-medium tracking-tight text-[#1c1917] sm:text-[1.7rem]">
+                  {project.name}
+                </h3>
+                <div className="mt-6">
+                  <ProjectVisual type={project.preview} name={project.name} />
+                </div>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {project.technologies.map((item) => (
+                    <li
+                      key={item}
+                      className="border border-[#ddd4c8] bg-[#f4f0ea] px-2.5 py-1 text-[12px] text-[#1c1917]"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="grid gap-6 p-5 sm:p-7 sm:grid-cols-2">
+                <CaseBlock title="Overview" body={project.overview} />
+                <CaseBlock title="Problem" body={project.problem} />
+                <CaseBlock title="Role" body={project.role} />
+                <CaseBlock title="Technical implementation" body={project.implementation} />
+                {project.result ? (
+                  <CaseBlock title="Verified delivery" body={project.result} />
+                ) : null}
+                <div className="sm:col-span-2">
+                  <p className="text-[11px] font-semibold tracking-[0.16em] text-[#6b5478] uppercase">
+                    Engineering challenges
+                  </p>
+                  <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-[#4a453f]">
+                    {project.challenges.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <span className="mt-[0.55em] h-1 w-1 shrink-0 bg-[#6b5478]" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </RevealItem>
+          ))}
+      </RevealGroup>
     </Section>
+  )
+}
+
+function CaseBlock({ title, body }) {
+  return (
+    <div>
+      <p className="text-[11px] font-semibold tracking-[0.16em] text-[#6b5478] uppercase">
+        {title}
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-[#4a453f]">{body}</p>
+    </div>
   )
 }
