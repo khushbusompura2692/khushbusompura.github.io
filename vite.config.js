@@ -17,7 +17,7 @@ function githubPages() {
   }
 }
 
-const repoBase = "/khushbusompura.github.io/"
+const repoBase = "/"
 
 export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss(), githubPages()],

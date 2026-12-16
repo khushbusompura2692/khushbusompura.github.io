@@ -11,9 +11,9 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="px-5 pt-28 pb-16 sm:px-8 lg:px-10 lg:pt-36 lg:pb-24"
+      className="px-5 pt-24 pb-12 sm:px-8 lg:px-10 lg:pt-24 lg:pb-16"
     >
-      <RevealGroup className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+      <RevealGroup className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
         <div>
           <RevealItem>
             <p className="text-[11px] font-semibold tracking-[0.22em] text-[#6b5478] uppercase">
@@ -35,7 +35,7 @@ export function Hero() {
           </RevealItem>
 
           <RevealItem>
-            <dl className="mt-8 grid grid-cols-2 gap-px border border-[#ddd4c8] bg-[#ddd4c8] lg:grid-cols-4">
+              <dl className="mt-6 grid grid-cols-2 gap-px border border-[#ddd4c8] bg-[#ddd4c8] lg:grid-cols-4">
               {heroCredentials.map((item) => (
                 <div key={item.label} className="bg-[#f4f0ea] px-3 py-4 sm:px-4">
                   <dt className="font-display text-xl font-medium text-[#1c1917]">
@@ -50,7 +50,7 @@ export function Hero() {
           </RevealItem>
 
           <RevealItem>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Button href="#projects">
                 Explore My Work
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -66,7 +66,7 @@ export function Hero() {
           </RevealItem>
 
           <RevealItem>
-            <p className="mt-8 text-sm text-[#6b645c]">
+            <p className="mt-6 text-sm text-[#6b645c]">
               {education.degree}
               <span className="mt-0.5 block">
                 {education.school} · {education.years}
@@ -75,7 +75,7 @@ export function Hero() {
           </RevealItem>
         </div>
 
-        <RevealItem className="mx-auto w-full max-w-[360px] lg:ml-auto">
+        <RevealItem className="mx-auto w-full max-w-[330px] lg:ml-auto lg:mt-8 lg:self-start">
           <Portrait />
         </RevealItem>
       </RevealGroup>

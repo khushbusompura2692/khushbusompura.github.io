@@ -18,7 +18,7 @@ export const site = {
       "Khushbu Sompura | Senior iOS Developer, Development Head, Technical Lead",
     description:
       "Portfolio of Khushbu Sompura — Senior iOS Developer, Development Head, and Technical Lead with 11+ years in software development. Swift, SwiftUI, engineering leadership, and AI-powered applications.",
-    url: "https://khushbu-sompura.github.io/khushbusompura.github.io/",
+    url: "https://khushbusompura2692.github.io/",
   },
 }
 
